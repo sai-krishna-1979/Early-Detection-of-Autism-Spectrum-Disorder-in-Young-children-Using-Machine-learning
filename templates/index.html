@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html style=" overflow: scroll; ">
+<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<head>
+  <meta charset="UTF-8">
+  <title>Autsim</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+</head>
+
+<body>
+
+	<h1>Early Detection of Autism Spectrum Disorder in Young children Using Machine learning</h1>
+
+ <div class="login">
+
+	<h1><br> </h1>
+
+     <!-- Main Input For Receiving Query to our ML -->
+    <form action="{{ url_for('predict')}}"method="post">
+      <h3>CASE_NO_PATIENTS<input type="text" name="CASE_NO_PATIENTS" placeholder="CASE_NO_PATIENTS" value="" required="required" /><br>
+      A1<input type="text" name="A1" placeholder="A1" value="" required="required" />
+      A2<input type="text" name="A2" placeholder="A2" value="" required="required" /><br>
+      A3<input type="text" name="A3" placeholder="A3" value="" required="required" /><br>
+      A4<input type="text" name="A4" placeholder="A4" value="" required="required" /><br>
+      A5<input type="text" name="A5" placeholder="A5" value="" required="required" /><br>
+      A6<input type="text" name="A6" placeholder="A6" value="" required="required" /><br>
+      A7<input type="text" name="A7" placeholder="A7" value="" required="required" /><br>
+      A8<input type="text" name="A8" placeholder="A8" value="" required="required" /><br>
+      A9<input type="text" name="A9" placeholder="A9" value="" required="required" /><br>
+      A10_Autism_Spectrum_Quotient<input type="text" name="A10_Autism_Spectrum_Quotient" placeholder="A10_Autism_Spectrum_Quotient" value="" required="required" /><br>
+      Social_Responsiveness_Scale<input type="text" name="Social_Responsiveness_Scale" placeholder="Social_Responsiveness_Scale" value="" required="required" /><br>
+      Age_Years<input type="text" name="Age_Years" placeholder="Age_Years" value="" required="required" /><br>
+      Qchat_10_Score<input type="text" name="Qchat_10_Score" placeholder="Qchat_10_Score" value="" required="required" /><br>
+      Speech Delay/Language Disorder<input type="text" name="Speech Delay/Language Disorder" placeholder="Speech Delay/Language Disorder" value="" required="required" /><br>
+      Learning disorder<input type="text" name="Learning disorder" placeholder="Learning disorder" value="" required="required" /><br>
+      Genetic_Disorders<input type="text" name="Genetic_Disorders" placeholder="Genetic_Disorders" value="" required="required" /><br>
+      Depression<input type="text" name="Depression" placeholder="Depression" value="" required="required" /><br>
+      Global developmental delay/intellectual disability<input type="text" name="Global developmental delay/intellectual disability" placeholder="Global developmental delay/intellectual disability" value="" required="required" /><br>
+      Social/Behavioural Issues<input type="text" name="Social/Behavioural Issues" placeholder="Social/Behavioural Issues" value="" required="required" /><br>
+      Childhood Autism Rating Scale<input type="text" name="Childhood Autism Rating Scale" placeholder="Childhood Autism Rating Scale" value="" required="required" /><br>
+      Anxiety_disorder<input type="text" name="Anxiety_disorder" placeholder="Anxiety_disorder" value="" required="required" /><br>
+      Sex<input type="text" name="Sex" placeholder="Sex" value="" required="required" /><br>
+      Jaundice<input type="text" name="Jaundice" placeholder="Jaundice" value="" required="required" /><br>
+      Family_mem_with_ASD<input type="text" name="Family_mem_with_ASD" placeholder="Family_mem_with_ASD" value="" required="required" /><br></h3>
+      
+		
+        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+    </form>
+
+   <br>
+   <br>
+   {{ prediction_text }}
+
+ </div>
+
+
+</body>
+</html>
